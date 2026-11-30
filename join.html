@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>You're invited to Expand</title>
+  <meta name="description" content="A friend invited you to Expand. Join with their invite and you both get a month free.">
+  <meta property="og:title" content="You're invited to Expand">
+  <meta property="og:description" content="Join with your friend's invite and you both get a month free.">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#f5f0e6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=13">
+  <!-- No Meta Pixel on this page: it reports the full URL, and this URL
+       carries the inviter's code (same reason as confirmed.html). -->
+  <style>
+    .invite { max-width: 520px; margin: 0 auto; }
+    .invite h1 { font-family: Newsreader, serif; font-weight: 500; font-size: 40px; line-height: 1.1; margin: 8px 0 12px; }
+    .invite .lede { font-size: 18px; color: #4a5f7a; margin: 0 0 24px; }
+    .invite .set { background: #fff; border-radius: 20px; padding: 20px 22px; margin: 0 0 18px; }
+    .invite .set .k { font-size: 12px; letter-spacing: .12em; font-weight: 600; color: #5c7594; text-transform: uppercase; }
+    .invite .set .t { font-family: Newsreader, serif; font-size: 26px; margin: 6px 0 4px; }
+    .invite .set .a { color: #4a5f7a; margin: 0; }
+    .invite .deal { display: flex; gap: 12px; align-items: flex-start; background: #26456b; color: #fff; border-radius: 20px; padding: 18px 20px; margin: 0 0 22px; }
+    .invite .deal b { display: block; font-size: 17px; margin-bottom: 2px; }
+    .invite .btn { display: block; text-align: center; background: #26456b; color: #fff; border-radius: 999px; padding: 16px; font-weight: 600; font-size: 17px; text-decoration: none; margin: 0 0 12px; border: 0; width: 100%; cursor: pointer; font-family: inherit; }
+    .invite .btn.ghost { background: transparent; color: #26456b; border: 1.5px solid rgba(38,69,107,.35); }
+    .invite .code { display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 18px; padding: 14px 18px; margin: 22px 0 10px; }
+    .invite .code .v { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 24px; font-weight: 600; letter-spacing: .18em; color: #142842; }
+    .invite .code button { background: rgba(38,69,107,.08); color: #26456b; border: 0; border-radius: 999px; padding: 8px 14px; font-weight: 600; font-family: inherit; cursor: pointer; }
+    .invite .how { color: #4a5f7a; font-size: 15px; margin: 0 0 6px; }
+    .invite .note { color: #5c7594; font-size: 14px; margin-top: 18px; }
+  </style>
+</head>
+<body>
+<nav class="nav solid">
+  <div class="wrap">
+    <a class="brand" href="/"><svg class="inf" viewBox="0 5 24 14" width="26" height="15" style="width:26px;height:15px;flex:none;transform:translateY(-2px)" aria-hidden="true"><path d="M18.5 7.5c5 0 5 9 0 9-5.5 0-7.5-9-13-9-5 0-5 9 0 9 5.5 0 7.5-9 13-9z" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Expand</span></a>
+  </div>
+</nav>
+
+<main class="page">
+  <div class="wrap invite">
+    <p class="muted small" id="eyebrow">An invite</p>
+    <h1 id="title">A friend invited you to Expand</h1>
+    <p class="lede">Expand helps you find the belief that's been holding you back, then test it in real life, one small challenge a day.</p>
+
+    <div class="set" id="set" hidden>
+      <div class="k">Do it together</div>
+      <div class="t" id="set-title"></div>
+      <p class="a" id="set-ability"></p>
+    </div>
+
+    <div class="deal" id="deal">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none;margin-top:2px"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M7.5 8a2.5 2.5 0 1 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 1 1 0 5"/></svg>
+      <div><b>You both get a month free</b>Join with this invite and start your first challenge.</div>
+    </div>
+
+    <a class="btn" id="get" href="https://apps.apple.com/us/app/expand-break-limiting-beliefs/id6792031527">Get Expand on the App Store</a>
+    <a class="btn ghost" id="open" href="#">I already have Expand: open my invite</a>
+
+    <div class="code" id="codebox" hidden>
+      <span class="v" id="code"></span>
+      <button type="button" id="copy">Copy</button>
+    </div>
+    <p class="how" id="how" hidden>After you install, tap <strong>I Have an Invite</strong> on the first screen, then <strong>Paste</strong>. Your invite is already copied.</p>
+
+    <p class="note" id="iphone" hidden>Expand is an iPhone app. Open this link on your iPhone to join.</p>
+    <p class="muted small" style="margin-top:32px">&copy; 2026 Tristan Ketterer &middot; <a href="privacy.html">Privacy Policy</a></p>
+  </div>
+</main>
+
+<script>
+(function () {
+  var SUPA = 'https://zdabtbmrbdbzgwllxsgo.supabase.co';
+  // The public anon key (the app ships it too); invite_preview returns only
+  // the inviter's first name and the set they're starting.
+  var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpkYWJ0Ym1yYmRiemd3bGx4c2dvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM5NDk2NjEsImV4cCI6MjA5OTUyNTY2MX0.XanBcux1cA04CQJo968rsEcQm1_vCqcALfENH2Cz5AA';
+  var params = new URLSearchParams(location.search);
+  var code = (params.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 10);
+  var set = (params.get('s') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 60);
+  var $ = function (id) { return document.getElementById(id); };
+  var isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  if (!isIOS) $('iphone').hidden = false;
+  if (!code) { $('open').hidden = true; return; }
+
+  $('code').textContent = code;
+  $('codebox').hidden = false;
+  $('how').hidden = false;
+  var appLink = 'expand://join?c=' + encodeURIComponent(code) + (set ? '&s=' + encodeURIComponent(set) : '');
+  $('open').href = appLink;
+
+  // The invite rides along on the clipboard, so the app's Paste button
+  // finds it after install. Copied on the tap (browsers need a gesture).
+  function copyInvite() {
+    try { navigator.clipboard && navigator.clipboard.writeText(location.href); } catch (e) {}
+  }
+  $('get').addEventListener('click', copyInvite);
+  $('copy').addEventListener('click', function () {
+    copyInvite();
+    $('copy').textContent = 'Copied';
+  });
+
+  fetch(SUPA + '/rest/v1/rpc/invite_preview', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: ANON, Authorization: 'Bearer ' + ANON },
+    body: JSON.stringify({ p_code: code, p_set: set || null })
+  }).then(function (r) { return r.ok ? r.json() : null; }).then(function (p) {
+    if (!p) return;
+    var name = p.name;
+    if (name) {
+      $('title').textContent = name + ' invited you to Expand';
+      document.title = name + ' invited you to Expand';
+    }
+    // Past 12 friends, invites still link people up but carry no free month.
+    if (p.free_month === false) $('deal').hidden = true;
+    if (p.set_title) {
+      $('set-title').textContent = name ? p.set_title + ', with ' + name : p.set_title;
+      $('set-ability').textContent = p.set_ability || '';
+      $('set').hidden = false;
+    }
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>
