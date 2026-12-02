@@ -46,13 +46,11 @@
   }
 
   // ---------------------------------------------------------------------
-  // Earnings calculator. Figures come straight from PROGRAM.md:
-  //   annual subscriber  -> about $25, once
-  //   monthly subscriber -> about $4.25 a month, up to 12 months
-  // Monthly figures assume nobody cancels, so everything shown is a ceiling.
+  // Earnings calculator. Figures come straight from PROGRAM.md: partner codes
+  // are on the yearly plan at 10% off ($53.99). After Apple's 15%, 30% of the
+  // rest is about $13.75 per paying subscriber, paid once for their first year.
   // ---------------------------------------------------------------------
-  var PER_ANNUAL = 25;
-  var PER_MONTH = 4.25;
+  var PER_SUB = 13.75;
   var MONTHS = 12;
 
   function money(v, cents) {
@@ -61,16 +59,14 @@
       maximumFractionDigits: cents ? 2 : 0
     });
   }
-  // Whole dollars, but never round a ceiling up past the true value's cents silently:
-  // values here are multiples of $0.25, shown without cents only when whole.
+  // Whole dollars when whole, cents otherwise (values are multiples of $0.25).
   function moneyAuto(v) { return money(v, Math.round(v * 100) % 100 !== 0); }
 
   function initCalculator() {
-    var n = $('calc-n'), mix = $('calc-mix');
-    if (!n || !mix) return;
+    var n = $('calc-n');
+    if (!n) return;
     var svg = $('chart-svg'), tip = $('chart-tip'), box = $('chart');
     var tbody = document.querySelector('#chart-table tbody');
-    var presets = document.querySelectorAll('.presets button');
     var bars = [], values = [];
 
     // Build 12 bars once; heights update on input.
@@ -98,33 +94,17 @@
 
     function update() {
       var count = parseInt(n.value, 10) || 0;
-      var pct = parseInt(mix.value, 10) || 0;
-      var annual = Math.round(count * pct / 100);
-      var monthly = count - annual;
-
-      var a = annual * PER_ANNUAL;
-      var m = monthly * PER_MONTH * MONTHS;
-      var cohort = a + m;
+      var cohort = count * PER_SUB;
 
       $('calc-n-out').textContent = String(count);
-      $('calc-mix-out').textContent = pct + '%';
-      var ma = $('mix-a'), mm = $('mix-m');
-      ma.style.width = pct + '%';
-      mm.style.width = (100 - pct) + '%';
-      ma.textContent = pct >= 18 ? annual + ' annual' : '';
-      mm.textContent = pct <= 82 ? monthly + ' monthly' : '';
-
-      $('m-a-count').textContent = String(annual);
-      $('m-m-count').textContent = String(monthly);
-      $('m-a').textContent = moneyAuto(a);
-      $('m-m').textContent = moneyAuto(m);
+      $('m-a-count').textContent = String(count);
+      $('m-a').textContent = moneyAuto(cohort);
       $('res-cohort').textContent = moneyAuto(cohort);
       $('res-year').textContent = moneyAuto(cohort * MONTHS);
 
-      // Month k at a steady pace: this month's annual signups pay once, and the
-      // monthly subscribers from months 1..k are all still paying (ceiling).
+      // Running total: each month's new subscribers add one payout.
       values = [];
-      for (var k = 1; k <= MONTHS; k++) values.push(a + monthly * PER_MONTH * k);
+      for (var k = 1; k <= MONTHS; k++) values.push(cohort * k);
       var max = Math.max.apply(null, values) || 1;
       tbody.textContent = '';
       values.forEach(function (v, idx) {
@@ -137,17 +117,11 @@
         tr.appendChild(th); tr.appendChild(td); tbody.appendChild(tr);
       });
 
-      presets.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mix') === String(pct))); });
-      fill(n); fill(mix);
+      fill(n);
       n.setAttribute('aria-valuetext', count + ' paying subscribers a month');
-      mix.setAttribute('aria-valuetext', pct + '% annual, ' + (100 - pct) + '% monthly');
     }
 
     n.addEventListener('input', update);
-    mix.addEventListener('input', update);
-    presets.forEach(function (b) {
-      b.addEventListener('click', function () { mix.value = b.getAttribute('data-mix'); update(); });
-    });
 
     // Hover tooltip on the bars (mouse/touch). The table above carries the same values for screen readers.
     function showTip(clientX) {
@@ -155,7 +129,7 @@
       var x = (clientX - rect.left) / rect.width;
       var idx = Math.min(MONTHS - 1, Math.max(0, Math.floor(x * MONTHS)));
       bars.forEach(function (b, j) { b.classList.toggle('on', j === idx); });
-      tip.textContent = 'Month ' + (idx + 1) + ': up to ' + moneyAuto(values[idx]);
+      tip.textContent = 'Month ' + (idx + 1) + ': ' + moneyAuto(values[idx]) + ' so far';
       tip.hidden = false;
       var cx = (idx + 0.5) / MONTHS * rect.width;
       var half = tip.offsetWidth / 2;
@@ -395,7 +369,7 @@
     codeEl.textContent = code;
     if (code.length > 10) codeEl.classList.add('long');
     $('go-manual-code').textContent = code;
-    document.title = (name ? name + '\'s code' : 'Your code') + ': 2 weeks of Expand, free';
+    document.title = (name ? name + '\'s code' : 'Your code') + ': 1 week of Expand free, then 10% off';
 
     var redeem = 'https://apps.apple.com/redeem?ctx=offercodes&id=' + APP_ID + '&code=' + encodeURIComponent(code);
     $('go-redeem').href = redeem;
