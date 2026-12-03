@@ -369,7 +369,7 @@
     codeEl.textContent = code;
     if (code.length > 10) codeEl.classList.add('long');
     $('go-manual-code').textContent = code;
-    document.title = (name ? name + '\'s code' : 'Your code') + ': 1 week of Expand free, then 10% off';
+    document.title = (name ? name + '\'s code' : 'Your code') + ': 10% off Expand\'s yearly plan';
 
     var redeem = 'https://apps.apple.com/redeem?ctx=offercodes&id=' + APP_ID + '&code=' + encodeURIComponent(code);
     $('go-redeem').href = redeem;
