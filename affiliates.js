@@ -47,7 +47,7 @@
 
   // ---------------------------------------------------------------------
   // Earnings calculator. Figures come straight from PROGRAM.md: partner codes
-  // are on the yearly plan at 10% off ($71.99). After Apple's 15%, 30% of the
+  // get their first year at 10% off ($71.99). After Apple's 15%, 30% of the
   // rest is about $18 per paying subscriber, paid once for their first year.
   // ---------------------------------------------------------------------
   var PER_SUB = 18;
