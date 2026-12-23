@@ -11,6 +11,14 @@
 
   var $ = function (id) { return document.getElementById(id); };
 
+  // The pages say the prices from Dec 25, 2026. Until then, show today's.
+  var OLD_PRICES = new Date() < new Date(2026, 11, 25);
+  if (OLD_PRICES) {
+    document.querySelectorAll('[data-before-dec-25]').forEach(function (el) {
+      el.textContent = el.getAttribute('data-before-dec-25');
+    });
+  }
+
 
   // =====================================================================
   // affiliates.html
@@ -47,10 +55,10 @@
 
   // ---------------------------------------------------------------------
   // Earnings calculator. Figures come straight from PROGRAM.md: partner codes
-  // get their first year at 10% off ($71.99). After Apple's 15%, 30% of the
-  // rest is about $18 per paying subscriber, paid once for their first year.
+  // get their first year at 10% off ($107.99 from Dec 25, 2026; $71.99 before).
+  // After Apple's 15%, 30% of the rest is about $27 ($18 before) per paying subscriber, paid once for their first year.
   // ---------------------------------------------------------------------
-  var PER_SUB = 18;
+  var PER_SUB = OLD_PRICES ? 18 : 27;
   var MONTHS = 12;
 
   function money(v, cents) {
