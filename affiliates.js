@@ -158,7 +158,7 @@
   // Public anon key (the app and join.html ship it too). Sent so the call works whether or not
   // the function is deployed with JWT verification on.
   var ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpkYWJ0Ym1yYmRiemd3bGx4c2dvIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM5NDk2NjEsImV4cCI6MjA5OTUyNTY2MX0.XanBcux1cA04CQJo968rsEcQm1_vCqcALfENH2Cz5AA';
-  var TEAM = 'team@expandyourbeliefs.com';
+  var TEAM = 'tristan@expandyourbeliefs.com';
 
   function initForm() {
     var form = $('apply-form');
